@@ -35,7 +35,6 @@ In this two-agent continuous-control environment, two rackets bounce a ball back
     └── best_critic.pth          # Critic weights from the highest-scoring checkpoint
 ```
 
-*(Adjust filenames if your notebook or modules use different names in your repository.)*
 
 ## Getting Started
 
