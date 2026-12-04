@@ -24,13 +24,13 @@ To solve the two-agent continuous-control Tennis environment, this project uses 
 ### Neural Network Architecture
 * **Actor Network (`Actor`):**
   * **Input layer:** `state_size` (`24` continuous state features per agent; 1D inputs are unsqueezed to batch dimension `1` in `forward`).
-  * **Hidden Layer 1 (`fc1`):** `256` units (`fc1_units=256`), initialized uniformly in $[-1/\sqrt{\text{fan\_in}}, 1/\sqrt{\text{fan\_in}}]$, followed by ReLU activation.
-  * **Hidden Layer 2 (`fc2`):** `128` units (`fc2_units=128`), initialized uniformly in $[-1/\sqrt{\text{fan\_in}}, 1/\sqrt{\text{fan\_in}}]$, followed by ReLU activation.
-  * **Output Layer (`fc3`):** `action_size` (`2` continuous action units), initialized uniformly in $[-3\times 10^{-3}, 3\times 10^{-3}]$, followed by `torch.tanh` to bound outputs to $[-1, 1]$.
+  * **Hidden Layer 1 (`fc1`):** `256` units (`fc1_units=256`), initialized uniformly in `[-1 / sqrt(fan_in), 1 / sqrt(fan_in)]`, followed by ReLU activation.
+  * **Hidden Layer 2 (`fc2`):** `128` units (`fc2_units=128`), initialized uniformly in `[-1 / sqrt(fan_in), 1 / sqrt(fan_in)]`, followed by ReLU activation.
+  * **Output Layer (`fc3`):** `action_size` (`2` continuous action units), initialized uniformly in `[-3e-3, 3e-3]`, followed by `torch.tanh` to bound outputs to `[-1, 1]`.
 * **Critic Network (`Critic`):**
-  * **State Path (`fc1`):** Maps `state_size` (`24`) to `256` units (`fc1_units=256`), initialized uniformly in $[-1/\sqrt{\text{fan\_in}}, 1/\sqrt{\text{fan\_in}}]$, followed by ReLU activation.
-  * **Action Fusion & Hidden Layer 2 (`fc2`):** Concatenates the `256`-unit state representation with `action` (`torch.cat((xs, action), dim=1)`, size `256 + action_size`) and maps to `128` units (`fc2_units=128`), initialized uniformly in $[-1/\sqrt{\text{fan\_in}}, 1/\sqrt{\text{fan\_in}}]$, followed by ReLU activation.
-  * **Output Layer (`fc3`):** Linear output of `1` unit estimating the Q-value, initialized uniformly in $[-3\times 10^{-3}, 3\times 10^{-3}]$. Critic gradients are clipped with `max_norm = 1.0` during updates.
+  * **State Path (`fc1`):** Maps `state_size` (`24`) to `256` units (`fc1_units=256`), initialized uniformly in `[-1 / sqrt(fan_in), 1 / sqrt(fan_in)]`, followed by ReLU activation.
+  * **Action Fusion & Hidden Layer 2 (`fc2`):** Concatenates the `256`-unit state representation with `action` (`torch.cat((xs, action), dim=1)`, size `256 + action_size`) and maps to `128` units (`fc2_units=128`), initialized uniformly in `[-1 / sqrt(fan_in), 1 / sqrt(fan_in)]`, followed by ReLU activation.
+  * **Output Layer (`fc3`):** Linear output of `1` unit estimating the Q-value, initialized uniformly in `[-3e-3, 3e-3]`. Critic gradients are clipped with `max_norm = 1.0` during updates.
 
 ### Hyperparameters
 
